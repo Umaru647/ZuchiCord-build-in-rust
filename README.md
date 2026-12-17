@@ -153,7 +153,6 @@ This repository is a release page for the branded build. It does not contain Dis
 ## Credits
 
 - **Discord Inc.** — the Discord client and Phoenix distribution.
-- **[Vendicated](https://github.com/Vendicated)** — Discord Phoenix Patcher.
 - Everyone who tested the build and sent feedback.
 
 ## Disclaimer
