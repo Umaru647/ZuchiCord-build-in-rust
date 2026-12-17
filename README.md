@@ -1,59 +1,167 @@
-# [Discord Phoenix Patcher](https://discord-phoenix-patcher.vendicated.workers.dev/)
+<div align="center">
+  <img src="assets/zuchicord/banner.png" alt="Zuchicord — Discord's client. Zuchicord's footprint." width="100%">
+</div>
 
-A tool to get a working Discord Phoenix build for both desktop and Android platforms.
+<div align="center">
 
-It downloads Phoenix from Discord's server, then applies a patch to remove the account access gate. The Phoenix build is otherwise identical to the official Discord release, apart from a small compatibility provider that restores Android rich presence (Discord's RPC service still reads a cache the Phoenix client no longer fills on fresh installs).
+**Discord's client. Zuchicord's footprint.**
 
-## Website
+A lean, unofficial Windows build of Discord's Phoenix client. Same servers, same calls, same people — with about **6.5× less memory** and **3× fewer processes** than the Discord client we measured.
 
-You can use the live instance at https://discord-phoenix-patcher.vendicated.workers.dev/
+[![Download for Windows](https://img.shields.io/badge/Download-Windows%20x64-49d7d8?style=for-the-badge&logo=windows&logoColor=070d16)](../../releases/latest)
 
-Or run it yourself with
+![Version](https://img.shields.io/badge/version-2.0.101686-111c2e?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-49d7d8?style=flat-square)
+![Installer](https://img.shields.io/badge/installer-207.5%20MB-49d7d8?style=flat-square)
+![Status](https://img.shields.io/badge/status-unofficial-ff6b6b?style=flat-square)
 
-```sh
-pnpm dev
+[Benchmark](#the-receipts) · [Install](#install) · [FAQ](#faq) · [Disclaimer](#disclaimer)
+
+</div>
+
+---
+
+## What is Zuchicord?
+
+Zuchicord is a rebranded **Phoenix** build of Discord's desktop client, packaged as a clean per-user Windows installer. It keeps the client you already know — servers, DMs, voice, video and screen share — and strips the setup down to a simple install with no admin prompt.
+
+No new account. No new servers. Just a lighter way to run the app.
+
+| | |
+| --- | --- |
+| **Platform** | Windows 10/11 x64 |
+| **Version** | 2.0.101686 |
+| **Installer** | 207.5 MB |
+| **Installed size** | ~700 MB |
+| **Admin required** | No |
+| **Experiments** | Enabled |
+| **Price** | Free |
+
+> **Unofficial build.** Zuchicord is not affiliated with, endorsed by, or sponsored by Discord Inc. Discord is a trademark of Discord Inc.
+
+## Screenshots
+
+![Zuchicord login screen](assets/zuchicord/login.png)
+
+## The receipts
+
+We opened Task Manager on the same Windows 11 machine, sat on the login screen and let both clients settle. Here is the snapshot:
+
+![Discord vs Zuchicord memory comparison](assets/zuchicord/benchmark.png)
+
+| Metric | Discord | Zuchicord | Difference |
+| --- | ---: | ---: | ---: |
+| Processes | 6 | 2 | **3× fewer** |
+| Memory | 910.2 MB | 139.8 MB | **6.5× less** |
+| CPU | 12.9% | 2.0% | **6.5× less** |
+| Disk | 26.7 MB/s | 1.0 MB/s | **26.7× less** |
+
+<sub>Windows 11 Task Manager at the login screen, same machine, no calls running. This is a single snapshot; memory, CPU and disk usage vary with servers, calls and settings.</sub>
+
+## Why Zuchicord?
+
+- **Your Discord, intact.** Servers, DMs, voice, video and screen share work like the client you know.
+- **Lighter at idle.** Two processes instead of six in the snapshot above.
+- **Experiments on.** Discord's experimental features are enabled by default.
+- **No admin prompt.** Installs to your user profile, not Program Files.
+- **Clean uninstaller.** Removes the app, shortcuts and registry entries.
+- **No bundled extras.** Just the client and the helpers it needs.
+
+## Download
+
+[**Download Zuchicord-Setup.exe**](../../releases/latest) · Windows 10/11 x64 · 207.5 MB
+
+The latest release is **v2.0.101686**.
+
+<details>
+<summary><strong>SHA-256 checksum</strong></summary>
+
+```text
+90869950CB97AEBEC45701BB5CACA331A240671A64CE3ED0EF287817378F4AC9
 ```
 
-## Run the patcher locally
+For the current `Zuchicord-Setup.exe` release.
+</details>
 
-1. Install [Node.js](https://nodejs.org/en/download) 24 or newer.
-2. Download the [source code](https://github.com/Vendicated/DiscordPhoenixPatcher/archive/refs/heads/main.zip) and extract it.
-3. Open a terminal in the extracted folder.
+## Install
 
-### Building for Desktop
+1. Download **Zuchicord-Setup.exe** from [Releases](../../releases/latest).
+2. Run it. The installer is unsigned, so Windows SmartScreen may warn you. Choose **More info → Run anyway** only if you trust the source.
+3. It installs to `%LOCALAPPDATA%\Programs\Zuchicord` and creates Desktop and Start Menu shortcuts.
+4. Launch **Zuchicord** and sign in with your Discord account.
 
-Run the following command. Once done, it will print the folder containing the built app. Move this to a place you can remember, but keep all files together! Open the app by running the appropriate executable for your platform.
+No administrator rights are required.
 
-```sh
-node scripts/patchDesktop.ts
-```
+## Uninstall
 
-The desktop patcher enables Experiments in Settings by default. Uncheck the option on the website or pass `--no-experiments` in the CLI to skip it. If the Experiments patch fails, the build continues and shows a warning.
+Open **Settings → Apps → Installed apps → Zuchicord → Uninstall**, or use **Start Menu → Zuchicord → Uninstall Zuchicord**.
 
-| Platform | Executable inside the output directory |
-| -------- | -------------------------------------- |
-| Linux    | `DiscordDevelopment`                   |
-| macOS    | `Discord Development.app`              |
-| Windows  | `DiscordDevelopment.exe`               |
+Your settings and cache stay in `%APPDATA%\DiscordPhoenix` and `%LOCALAPPDATA%\DiscordPhoenix`, so you can reinstall later without starting over.
 
-To patch an already downloaded `full.distro` instead of downloading it again (works offline):
+## FAQ
 
-```sh
-node scripts/patchDesktop.ts --input full.distro --sha256 sha256-... --output discord-phoenix
-```
+<details>
+<summary><strong>Is Zuchicord official?</strong></summary>
 
-### Enabling Experiments
+No. Zuchicord is an unofficial Phoenix build. It is not affiliated with, endorsed by, or sponsored by Discord Inc.
+</details>
 
-You can also just enable experiments without patching the gate. This is useful if you already have Phoenix access and just want to enable Experiments.
+<details>
+<summary><strong>Is it safe to sign in?</strong></summary>
 
-```sh
-node scripts/patchExperimentSettings.ts ./DiscordPhoenix.AppImage ./output
-```
+Zuchicord runs Discord's own client code and authentication flow. As with any unofficial build, use your own judgment and download only from this repository's Releases.
+</details>
 
-### Building for Android
+<details>
+<summary><strong>Why does it use less memory?</strong></summary>
 
-Run the following command. Adjust the architecture, density, package name, and output file as needed.
+In the snapshot above, it ran two processes instead of six. Fewer helper processes means less overhead at idle. Memory usage grows with servers, calls and settings.
+</details>
 
-```sh
-node scripts/patchAndroid.ts --architecture arm64_v8a --density xxhdpi --language en --package com.discord.phoenix --output phoenix.apk
-```
+<details>
+<summary><strong>Does it update itself?</strong></summary>
+
+No. Download a newer release and install it over the existing version.
+</details>
+
+<details>
+<summary><strong>Does it work on macOS or Linux?</strong></summary>
+
+This release is Windows x64 only.
+</details>
+
+<details>
+<summary><strong>Does uninstalling delete my data?</strong></summary>
+
+No. The uninstaller removes the app, shortcuts and registry entries. Settings and cache stay in `%APPDATA%\DiscordPhoenix` and `%LOCALAPPDATA%\DiscordPhoenix`.
+</details>
+
+<details>
+<summary><strong>Is it free?</strong></summary>
+
+Yes. Zuchicord is free to download and use. You still need a Discord account.
+</details>
+
+## How it's built
+
+Zuchicord starts from Discord's **Phoenix** desktop distribution. The build is patched with [Discord Phoenix Patcher](https://github.com/Vendicated/DiscordPhoenixPatcher), then packaged with a custom per-user NSIS installer.
+
+Branding covers the app icon, login wordmark, QR avatar, window title and file metadata. Experiments are enabled by default.
+
+This repository is a release page for the branded build. It does not contain Discord's source code.
+
+## Credits
+
+- **Discord Inc.** — the Discord client and Phoenix distribution.
+- **[Vendicated](https://github.com/Vendicated)** — Discord Phoenix Patcher.
+- Everyone who tested the build and sent feedback.
+
+## Disclaimer
+
+Zuchicord is an unofficial, community-built Phoenix distribution. It is not affiliated with, endorsed by, or sponsored by Discord Inc. **Discord** is a trademark of Discord Inc.
+
+Use Zuchicord at your own risk. Discord's client binaries remain the property of Discord Inc. and are not licensed under an open-source license. The installer and branding are provided as-is, without warranty of any kind.
+
+---
+
+<p align="center"><sub>Built on Phoenix. Not affiliated with Discord Inc.</sub></p>
