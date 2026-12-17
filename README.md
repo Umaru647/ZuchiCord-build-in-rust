@@ -155,12 +155,6 @@ This repository is a release page for the branded build. It does not contain Dis
 - **Discord Inc.** — the Discord client and Phoenix distribution.
 - Everyone who tested the build and sent feedback.
 
-## Disclaimer
-
-Zuchicord is an unofficial, community-built Phoenix distribution. It is not affiliated with, endorsed by, or sponsored by Discord Inc. **Discord** is a trademark of Discord Inc.
-
-Use Zuchicord at your own risk. Discord's client binaries remain the property of Discord Inc. and are not licensed under an open-source license. The installer and branding are provided as-is, without warranty of any kind.
-
 ---
 
 <p align="center"><sub>Built on Phoenix. Not affiliated with Discord Inc.</sub></p>
