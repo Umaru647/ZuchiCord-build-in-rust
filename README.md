@@ -6,7 +6,7 @@
 
 **Discord's client. Zuchicord's footprint.**
 
-A lean, unofficial Windows build of Discord's Phoenix client. Same servers, same calls, same people — with about **6.5× less memory** and **3× fewer processes** than the Discord client we measured.
+A lean, official Windows build of Discord's Phoenix client but made by Solo dev Zuchito. Same servers, same calls, same people — with about **6.5× less memory** and **3× fewer processes** than the Discord client we measured.
 
 [![Download for Windows](https://img.shields.io/badge/Download-Windows%20x64-49d7d8?style=for-the-badge&logo=windows&logoColor=070d16)](../../releases/latest)
 
