@@ -144,7 +144,7 @@ Yes. Zuchicord is free to download and use. You still need a Discord account.
 
 ## How it's built
 
-Zuchicord starts from Discord's **Phoenix** desktop distribution. The build is patched with [Discord Phoenix Patcher](https://github.com/Vendicated/DiscordPhoenixPatcher), then packaged with a custom per-user NSIS installer.
+Zuchicord starts from Discord's **Phoenix** desktop distribution. The build is build with rust.
 
 Branding covers the app icon, login wordmark, QR avatar, window title and file metadata. Experiments are enabled by default.
 
