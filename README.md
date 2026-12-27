@@ -65,6 +65,7 @@ We opened Task Manager on the same Windows 11 machine, sat on the login screen a
 - **Experiments on.** Discord's experimental features are enabled by default.
 - **No admin prompt.** Installs to your user profile, not Program Files.
 - **Clean uninstaller.** Removes the app, shortcuts and registry entries.
+- **Automatic updates.** Checks GitHub Releases when Zuchicord starts and installs new builds with one click.
 - **No bundled extras.** Just the client and the helpers it needs.
 
 ## Download
@@ -77,7 +78,7 @@ The latest release is **v2.0.102043**.
 <summary><strong>SHA-256 checksum</strong></summary>
 
 ```text
-E3E9EB72E5578B971CFA7ADF3451154A7E9F4BECDC851CA7D1CA8751A38FE904
+667772DC3EA3F910F19D34D2D7B277A35C604A0B7E3B739869FB34143528B7A8
 ```
 
 For the current `Zuchicord-Setup.exe` release.
