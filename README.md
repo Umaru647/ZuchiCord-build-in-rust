@@ -6,11 +6,11 @@
 
 **Discord's client. Zuchicord's footprint.**
 
-A lean, official Windows build of Discord's Phoenix client but made by Solo dev Zuchito. Same servers, same calls, same people — with about **6.5× less memory** and **3× fewer processes** than the Discord client we measured.
+A lean, unofficial Windows build of Discord's Phoenix client. Same servers, same calls, same people — with about **6.5× less memory** and **3× fewer processes** than the Discord client we measured.
 
 [![Download for Windows](https://img.shields.io/badge/Download-Windows%20x64-49d7d8?style=for-the-badge&logo=windows&logoColor=070d16)](../../releases/latest)
 
-![Version](https://img.shields.io/badge/version-2.0.101686-111c2e?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.0.102043-111c2e?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-49d7d8?style=flat-square)
 ![Installer](https://img.shields.io/badge/installer-207.5%20MB-49d7d8?style=flat-square)
 ![Status](https://img.shields.io/badge/status-unofficial-ff6b6b?style=flat-square)
@@ -30,8 +30,8 @@ No new account. No new servers. Just a lighter way to run the app.
 | | |
 | --- | --- |
 | **Platform** | Windows 10/11 x64 |
-| **Version** | 2.0.101686 |
-| **Installer** | 207.5 MB |
+| **Version** | 2.0.102043 |
+| **Installer** | 208.5 MB |
 | **Installed size** | ~700 MB |
 | **Admin required** | No |
 | **Experiments** | Enabled |
@@ -69,15 +69,15 @@ We opened Task Manager on the same Windows 11 machine, sat on the login screen a
 
 ## Download
 
-[**Download Zuchicord-Setup.exe**](../../releases/latest) · Windows 10/11 x64 · 207.5 MB
+[**Download Zuchicord-Setup.exe**](../../releases/latest) · Windows 10/11 x64 · 208.5 MB
 
-The latest release is **v2.0.101686**.
+The latest release is **v2.0.102043**.
 
 <details>
 <summary><strong>SHA-256 checksum</strong></summary>
 
 ```text
-90869950CB97AEBEC45701BB5CACA331A240671A64CE3ED0EF287817378F4AC9
+E3E9EB72E5578B971CFA7ADF3451154A7E9F4BECDC851CA7D1CA8751A38FE904
 ```
 
 For the current `Zuchicord-Setup.exe` release.
@@ -121,7 +121,7 @@ In the snapshot above, it ran two processes instead of six. Fewer helper process
 <details>
 <summary><strong>Does it update itself?</strong></summary>
 
-No. Download a newer release and install it over the existing version.
+Yes. Zuchicord checks GitHub Releases when it starts and while it is running. When a new version is available, it shows an update notification. Click **Update** to download, verify and install it automatically, then reopen Zuchicord.
 </details>
 
 <details>
@@ -144,17 +144,25 @@ Yes. Zuchicord is free to download and use. You still need a Discord account.
 
 ## How it's built
 
-Zuchicord starts from Discord's **Phoenix** desktop distribution. The build is build with rust.
+Zuchicord starts from Discord's **Phoenix** desktop distribution. The build is patched with [Discord Phoenix Patcher](https://github.com/Vendicated/DiscordPhoenixPatcher), then packaged with a custom per-user NSIS installer.
 
-Branding covers the app icon, login wordmark, QR avatar, window title and file metadata. Experiments are enabled by default.
+Branding covers the app icon, login wordmark, QR avatar, window title and file metadata. Experiments are enabled by default. A small updater checks GitHub Releases for new builds and installs them with one click.
 
 This repository is a release page for the branded build. It does not contain Discord's source code.
 
 ## Credits
 
 - **Discord Inc.** — the Discord client and Phoenix distribution.
+- **[Vendicated](https://github.com/Vendicated)** — Discord Phoenix Patcher.
 - Everyone who tested the build and sent feedback.
+
+## Disclaimer
+
+Zuchicord is an unofficial, community-built Phoenix distribution. It is not affiliated with, endorsed by, or sponsored by Discord Inc. **Discord** is a trademark of Discord Inc.
+
+Use Zuchicord at your own risk. Discord's client binaries remain the property of Discord Inc. and are not licensed under an open-source license. The installer and branding are provided as-is, without warranty of any kind.
 
 ---
 
 <p align="center"><sub>Built on Phoenix. Not affiliated with Discord Inc.</sub></p>
+
